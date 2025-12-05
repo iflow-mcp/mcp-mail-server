@@ -44,21 +44,7 @@ export default {
       sourceMap: false,
       declaration: false
     }),
-    // 压缩混淆
-    terser({
-      compress: {
-        drop_console: false, // 保留 console.error 用于调试
-        drop_debugger: true,
-        pure_funcs: ['console.log'], // 移除 console.log
-        passes: 2
-      },
-      mangle: {
-        reserved: ['IMAPClient', 'SMTPClient', 'MailMCPServer'], // 保留主要类名
-        properties: false
-      },
-      format: {
-        comments: false
-      }
-    }),
+    // 压缩混淆 - 暂时禁用以避免私有字段语法错误
+    // terser({...}),
   ]
 };
